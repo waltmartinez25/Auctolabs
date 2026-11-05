@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Envelope, GeoAlt, Telephone, Calendar3, Send, CheckCircle, ArrowClockwise } from 'react-bootstrap-icons';
 import { z } from 'zod';
-import { supabase } from '@/integrations/supabase/client';
+import { submitInquiry } from '@/lib/inquiry';
 import { Layout } from '@/components/layout/Layout';
 import { CALENDLY_URL, CTA_BOOK } from '@/lib/constants';
 import { SEO } from '@/components/SEO';
@@ -112,14 +112,15 @@ const Contact = () => {
       return;
     }
 
-    const { error } = await supabase.from('form_submissions').insert({
+    const saved = await submitInquiry({
+      source: 'contact-form',
       ...parsed.data,
-      company: parsed.data.company ?? null,
+      company: parsed.data.company ?? undefined,
     });
 
     setIsLoading(false);
 
-    if (error) {
+    if (!saved) {
       toast({
         title: 'Something went wrong',
         description: 'Please try again or email us directly.',

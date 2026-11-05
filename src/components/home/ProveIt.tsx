@@ -2,7 +2,7 @@ import { useState, useRef, type FormEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CheckCircleFill, LightningChargeFill } from 'react-bootstrap-icons';
 import { z } from 'zod';
-import { supabase } from '@/integrations/supabase/client';
+import { submitInquiry } from '@/lib/inquiry';
 import { analytics } from '@/lib/analytics';
 
 const emailSchema = z.string().email('Enter a valid email address');
@@ -48,9 +48,9 @@ export const ProveIt = () => {
     lastSubmit.current = now;
 
     try {
-      await supabase.from('form_submissions').insert({
+      await submitInquiry({
+        source: 'prove-it',
         first_name: 'Speed Test',
-        last_name: '',
         email: parsed.data,
         message: 'Prove-it widget: visitor asked to see the lead response in action',
       });

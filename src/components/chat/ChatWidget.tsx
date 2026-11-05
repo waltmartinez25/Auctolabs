@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChatDots, XLg, Robot, Calendar3 } from 'react-bootstrap-icons';
 import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
+import { submitInquiry } from '@/lib/inquiry';
 import { chatSteps, getTierRecommendation, type TierResult } from './chatFlow';
 import { analytics, trackEvent } from '@/lib/analytics';
 import { CALENDLY_URL, CTA_BOOK } from '@/lib/constants';
@@ -84,7 +84,7 @@ export const ChatWidget = () => {
         ]);
         setTier(result);
         setStep(nextStep);
-        // Save lead to Supabase
+        // Save lead (stored in Postgres + emailed to the owner)
         saveLead(newAnswers as Answers, result.name);
       }, 900);
     }
@@ -94,10 +94,9 @@ export const ChatWidget = () => {
     if (savedLead) return;
     setSavedLead(true);
     try {
-      await supabase.from('form_submissions').insert({
+      await submitInquiry({
+        source: 'chat-widget',
         first_name: 'Chat Lead',
-        last_name: '',
-        email: '',
         message: `Industry: ${a.industry} | Challenge: ${a.challenge} | Volume: ${a.volume} | Looking for: ${a.goal} | Recommended lane: ${tierName}`,
       });
     } catch {
