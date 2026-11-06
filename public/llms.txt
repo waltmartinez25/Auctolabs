@@ -1,8 +1,9 @@
 # AuctoLabs
 
-> Web design and AI automation for small service businesses. We build the
-> website and the lead-response system behind it, so every inquiry is answered,
-> qualified, and booked without anyone watching the inbox.
+> Digital operations and automation for small service businesses. We build the
+> lead-response and follow-up systems that answer, qualify, and book every
+> inquiry without anyone watching the inbox, and the website behind it when a
+> business needs one.
 
 AuctoLabs is based in Houston, Texas and works with service businesses across
 the United States. The work is remote-first, so location is not a constraint —
@@ -32,7 +33,7 @@ Deloitte for those figures.
 ## Pages
 
 - [Home](https://auctolabs.com/): What we build, how the system works end to end
-- [Services](https://auctolabs.com/services): Web design, AI automation, lead generation, performance systems
+- [Services](https://auctolabs.com/services): Digital operations, AI automation, lead response, CRM integration, web design
 - [Process](https://auctolabs.com/process): The four phases — audit, build, automate, optimize
 - [Industries](https://auctolabs.com/industries): How the problem differs by vertical
 - [Pricing](https://auctolabs.com/pricing): The two engagement models, Launch and Partner

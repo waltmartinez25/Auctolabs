@@ -26,7 +26,7 @@ const homeSchema = {
       "url": "https://auctolabs.com",
       "logo": "https://auctolabs.com/logo.svg",
       "image": "https://auctolabs.com/og-image.jpg",
-      "description": "Web design, AI automations, and lead generation systems for small businesses",
+      "description": "Digital operations and automation for small service businesses: lead response, qualification, booking, follow-up and CRM integration",
       "slogan": "Never miss a lead. Ever again.",
       "founder": {
         "@type": "Person",
@@ -54,11 +54,12 @@ const homeSchema = {
       ],
       "availableLanguage": "English",
       "serviceType": [
-        "Web Design",
+        "Digital Operations",
         "AI Automation",
         "Lead Generation",
         "CRM Integration",
-        "Conversion Rate Optimization"
+        "Conversion Rate Optimization",
+        "Web Design"
       ],
       "knowsAbout": [
         "Speed to lead",
@@ -96,17 +97,17 @@ const Index = () => {
   return (
     <Layout>
       <SEO
-        title="AuctoLabs | AI Automation & Web Design, Houston TX"
-        description="Houston agency building websites plus the automation behind them, so every lead is answered, qualified, and booked in under 2 minutes, day or night."
-        keywords="web design, AI automations, lead generation, small business, CRM integration, speed to lead, conversion optimization"
+        title="AuctoLabs | Digital Operations & Automation, Houston TX"
+        description="Houston digital operations and automation company. We automate how your business answers, qualifies, books and follows up with every lead, in under 2 minutes, day or night."
+        keywords="digital operations, business automation, AI automations, lead response, small business, CRM integration, speed to lead, conversion optimization"
         canonical="https://auctolabs.com/"
         jsonLd={homeSchema}
       />
       
       {/* Plain-text summary for AI search engines */}
       <PageSummary
-        topic="AuctoLabs - Web Design and AI Automation Agency"
-        purpose="We help small businesses turn their websites into client-getting machines with high-converting web design and AI-powered automations that respond to leads in under 2 minutes."
+        topic="AuctoLabs - Digital Operations & Automation Company"
+        purpose="We automate the daily operations of small service businesses: answering leads in under 2 minutes, qualifying and booking them, following up, and keeping the CRM and calendar in sync. Website work is one part of the system."
         audience="Small business owners, service businesses, law firms, home services companies, healthcare practices, and B2B service providers who want to automate lead generation and improve response times"
         services={[
           "Custom web design and development",

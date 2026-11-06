@@ -55,8 +55,8 @@ const addOns = [
 
 const pricingSchema = {
   "@type": "Product",
-  "name": "AuctoLabs Web Design & Automation Services",
-  "description": "Web design and AI automation packages for small businesses",
+  "name": "AuctoLabs Digital Operations & Automation Services",
+  "description": "Digital operations and AI automation packages for small businesses",
   // No `price` / `priceCurrency`: scope is quoted per engagement, and a
   // structured price here can surface in search results even though the page
   // itself shows none. `Offer` stays valid without them.
@@ -88,9 +88,9 @@ const Pricing = () => {
   return (
     <Layout>
       <SEO
-        title="AuctoLabs Pricing: Web Design & Automation"
+        title="AuctoLabs Pricing: Digital Operations & Automation"
         description="Two ways to work together: Launch, a fixed-scope build live in 4–6 weeks, or Partner, month-to-month. No long-term contracts."
-        keywords="web design pricing, automation pricing, lead generation, website development, AI automation packages"
+        keywords="automation pricing, digital operations pricing, lead response automation, AI automation packages, website development"
         canonical="https://auctolabs.com/pricing"
         jsonLd={pricingSchemaGraph}
       />
@@ -99,7 +99,7 @@ const Pricing = () => {
       <PageSummary
         topic="AuctoLabs: Two Ways to Work Together"
         purpose="This page explains the two ways to engage AuctoLabs: Launch, a fixed-scope build that goes live in 4–6 weeks, and Partner, a month-to-month arrangement for ongoing optimization. Scope is quoted per engagement after a strategy call, so no package prices are listed."
-        audience="Small business owners, marketing managers, and decision-makers evaluating web design and automation partners"
+        audience="Small business owners, marketing managers, and decision-makers evaluating digital operations and automation partners"
         services={[
           "Launch: fixed-scope build. Audit, conversion-focused website, lead automation, CRM and calendar integration, full handover. Live in 4–6 weeks.",
           "Partner: month-to-month. Ongoing optimization and testing, new pages and campaign assets, automation tuning, direct access with no account managers.",

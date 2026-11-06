@@ -105,7 +105,7 @@ const whyItems = [
 
 const servicesSchema = {
   '@type': 'Service',
-  serviceType: 'Web Design, AI Automation, and Lead Generation Services',
+  serviceType: 'Digital Operations, AI Automation, Lead Response, and Web Design Services',
   provider: {
     '@type': 'Organization',
     name: 'AuctoLabs',
@@ -163,16 +163,16 @@ const Services = () => {
   return (
     <Layout>
       <SEO
-        title="Done-For-You Lead Response & Web Design | AuctoLabs"
-        description="A website built to convert, plus the automation behind it. Every inquiry gets answered, screened, and booked, day or night."
-        keywords="web design services, AI automation systems, lead generation, CRM integration, automated follow-up, conversion optimization, lead capture, performance systems, growth systems"
+        title="Digital Operations & Automation Services | AuctoLabs"
+        description="Digital operations and automation, with a website built to convert where you need one. Every inquiry gets answered, screened, and booked, day or night."
+        keywords="digital operations, business automation, AI automation systems, lead response, CRM integration, automated follow-up, conversion optimization, lead capture, web design services"
         canonical="https://auctolabs.com/services"
         jsonLd={servicesSchemaGraph}
       />
 
       <PageSummary
         topic="AuctoLabs Services: Turning Traffic Into Booked Calls"
-        purpose="This page describes AuctoLabs' complete growth system: auditing current systems, building conversion-focused websites, installing AI automation, and optimizing performance over time."
+        purpose="This page describes AuctoLabs' digital operations and automation services: auditing current systems, installing AI automation, building conversion-focused websites where needed, and optimizing performance over time."
         audience="Business owners and marketing leaders looking to increase leads, improve response time, and scale revenue with automated systems"
         services={[
           'Web Design & Development: Conversion-focused, mobile-first websites built to guide visitors and capture leads',

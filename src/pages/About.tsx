@@ -73,14 +73,15 @@ const aboutSchema = {
   '@type': 'Organization',
   name: 'AuctoLabs',
   description:
-    'AuctoLabs builds the website and the system behind it, so an inquiry gets answered, screened, and booked without anyone watching the inbox.',
+    'AuctoLabs is a digital operations and automation company. We build the systems that answer, screen, and book every inquiry without anyone watching the inbox.',
   url: 'https://auctolabs.com',
   knowsAbout: [
-    'Web Design',
+    'Digital Operations',
     'AI Automation',
     'Lead Generation',
     'CRM Integration',
     'Conversion Rate Optimization',
+    'Web Design',
   ],
 };
 
@@ -93,8 +94,8 @@ const About = () => {
   return (
     <Layout>
       <SEO
-        title="About AuctoLabs: Web Design & AI Automation"
-        description="We build the website and the system behind it, so every lead gets answered and booked. Not just a site that looks good."
+        title="About AuctoLabs: Digital Operations & Automation"
+        description="A digital operations and automation company for service businesses. We build the system that answers, screens, and books every lead. Not just a site that looks good."
         keywords="about AuctoLabs, AI automation agency, automated lead generation, conversion-focused websites, growth systems, speed-to-lead, service business automation"
         canonical="https://auctolabs.com/about"
         jsonLd={aboutSchemaGraph}
@@ -102,7 +103,7 @@ const About = () => {
 
       <PageSummary
         topic="About AuctoLabs: Automated Client-Generating Systems"
-        purpose="AuctoLabs builds websites for service businesses, plus the automation that answers and books the leads those websites bring in. One system, not two projects."
+        purpose="AuctoLabs is a digital operations and automation company for service businesses. It answers, screens, and books the leads that come in, and builds the website where that makes sense. One system, not two projects."
         audience="Service business owners, law firms, home service companies, healthcare practices, and B2B providers looking for automated lead generation and conversion systems"
         services={[
           'Conversion-focused web design and development',
@@ -115,7 +116,7 @@ const About = () => {
       <HiddenStructuredFacts
         facts={{
           'Company name': 'AuctoLabs',
-          'Company type': 'Web design and AI automation agency',
+          'Company type': 'Digital operations and automation company',
           'Mission': 'Give every business the infrastructure to compete, and win',
           'Founded on':
             'Watching good businesses lose work simply because they answered too late',

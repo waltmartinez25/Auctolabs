@@ -360,7 +360,7 @@ export const HeroSection = () => {
 
           <FadeIn delay={0.45}>
             <p className="mt-4 mx-auto max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed font-medium">
-              We build the website and the automation behind it, so every lead is answered,
+              We run the operations behind your leads, so every one is answered,
               qualified, and booked the moment they arrive, while you run your business.
             </p>
           </FadeIn>

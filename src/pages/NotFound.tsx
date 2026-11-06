@@ -48,7 +48,7 @@ const NotFound = () => {
             >
               <span className="block font-bold text-foreground">Services</span>
               <span className="text-sm text-muted-foreground">
-                Web design and lead automation
+                Digital operations and lead automation
               </span>
             </Link>
             <Link

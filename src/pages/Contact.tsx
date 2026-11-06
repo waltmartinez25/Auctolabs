@@ -58,7 +58,7 @@ const contactSchemaGraph = {
       name: 'Contact AuctoLabs',
       url: 'https://auctolabs.com/contact',
       description:
-        'Book a free 30-minute strategy call with AuctoLabs, or send a message about a web design and lead automation project.',
+        'Book a free 30-minute strategy call with AuctoLabs, or send a message about a digital operations and automation project.',
       mainEntity: {
         '@type': 'Organization',
         name: 'AuctoLabs',
@@ -139,9 +139,9 @@ const Contact = () => {
   return (
     <Layout>
       <SEO
-        title="Contact AuctoLabs: Houston Web Design & Automation"
+        title="Contact AuctoLabs: Houston Digital Operations & Automation"
         description="Book a free 30-minute strategy call with AuctoLabs. Based in Houston, working with service businesses nationwide. We reply within 2 hours."
-        keywords="contact AuctoLabs, book strategy call, free consultation, web design inquiry, automation consultation"
+        keywords="contact AuctoLabs, book strategy call, free consultation, digital operations inquiry, automation consultation"
         canonical="https://auctolabs.com/contact"
         jsonLd={contactSchemaGraph}
       />
@@ -149,12 +149,12 @@ const Contact = () => {
       {/* Plain-text summary for AI search engines */}
       <PageSummary
         topic="Contact AuctoLabs - Book a Free Strategy Call"
-        purpose="Contact AuctoLabs to discuss your web design and automation needs. Book a free 30-minute strategy call to audit your current systems and discover opportunities for improvement. We respond within 2 hours during business hours."
-        audience="Business owners ready to improve their lead generation, marketing managers seeking automation solutions, and decision-makers evaluating web design agencies"
+        purpose="Contact AuctoLabs to discuss your digital operations and automation needs. Book a free 30-minute strategy call to audit your current systems and discover opportunities for improvement. We respond within 2 hours during business hours."
+        audience="Business owners ready to improve their lead generation, marketing managers seeking automation solutions, and decision-makers evaluating automation and digital operations partners"
         services={[
           "Free 30-minute strategy call",
           "Current system audit and recommendations",
-          "Custom web design and automation proposals",
+          "Custom automation and digital operations proposals",
           "Flexible payment options available"
         ]}
       />

@@ -46,7 +46,7 @@ export const Footer = () => {
               <img src={logo} alt="AuctoLabs" width={40} height={40} className="h-10 w-auto" />
             </Link>
             <p className="text-muted-foreground mb-6 leading-relaxed max-w-sm">
-              AuctoLabs builds intelligent websites and automation systems designed to attract the right people, convert them into clients, and scale with your business.
+              AuctoLabs is a digital operations and automation company. We build the systems that answer your leads fast, convert them into clients, and scale with your business.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -119,10 +119,9 @@ export const Footer = () => {
 
         {/* SEO paragraph — read by search engines */}
         <p className="mt-12 text-xs text-muted-foreground/85 leading-relaxed max-w-3xl">
-          AuctoLabs specializes in AI-powered website development, automated lead generation systems,
-          and automation infrastructure designed to help service businesses convert more visitors
-          into clients. From conversion-focused websites to AI automation systems, we build
-          the complete growth infrastructure your business needs.
+          AuctoLabs is a digital operations and automation company. We build AI-powered lead response,
+          qualification and follow-up systems, CRM and calendar integrations, and conversion-focused
+          websites that help service businesses turn more inquiries into clients.
         </p>
 
         {/* Bottom Bar */}
