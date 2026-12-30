@@ -154,14 +154,22 @@ const Pricing = () => {
       {/* Performance guarantee strip */}
       <section className="pb-2 pt-0">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto px-4">
+          <div className="max-w-3xl mx-auto px-4 space-y-3">
             <div className="rounded-xl bg-primary/5 border border-primary/20 px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-3">
               <CheckLg className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
-              <p className="text-sm text-foreground leading-relaxed">
-                <span className="font-semibold">Our guarantee:</span>{' '}
-                If we don't deliver qualified leads within 60 days of your website launch, you don't pay the final invoice until we do.
-              </p>
+              <div className="text-sm text-foreground leading-relaxed space-y-1">
+                <p>
+                  <span className="font-semibold">Our guarantee:</span>{' '}
+                  If we don&apos;t deliver qualified leads within 60 days of your website launch, you don&apos;t pay the final invoice until we do.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Applies to Launch builds with active inbound traffic or outreach; &ldquo;qualified&rdquo; means an inquiry matching your target service and geography, with the 60-day clock starting on go-live.
+                </p>
+              </div>
             </div>
+            <p className="text-center text-xs text-muted-foreground">
+              Already have a strong site? Ask about our <span className="font-medium text-foreground">7-Day Intake &amp; Follow-Up Fix</span> (no full rebuild required). Automated acknowledgments run in under 2 minutes; human follow-up SLA is under 2 business hours.
+            </p>
           </div>
         </div>
       </section>

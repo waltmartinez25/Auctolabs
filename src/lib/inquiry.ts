@@ -13,6 +13,7 @@ export interface InquiryPayload {
   last_name?: string;
   email?: string;
   company?: string;
+  website?: string;
 }
 
 /** Resolves true only when the server confirmed it saved the inquiry. */

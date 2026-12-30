@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Envelope, GeoAlt, Telephone, Calendar3, Send, CheckCircle, ArrowClockwise } from 'react-bootstrap-icons';
 import { z } from 'zod';
 import { submitInquiry } from '@/lib/inquiry';
@@ -25,7 +26,8 @@ const contactSchema = z.object({
   last_name:  z.string().min(1, 'Last name is required').max(100),
   email:      z.string().email('Please enter a valid email address'),
   company:    z.string().max(200).optional(),
-  message:    z.string().min(10, 'Message must be at least 10 characters').max(5000),
+  website:    z.string().max(500).optional(),
+  message:    z.string().max(5000).optional(),
 });
 
 const faqs = [
@@ -84,6 +86,8 @@ const contactSchemaGraph = {
 };
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const isAudit = searchParams.get('audit') === 'true';
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -98,7 +102,8 @@ const Contact = () => {
       last_name:  (formData.get('last_name')  as string).trim(),
       email:      (formData.get('email')       as string).trim(),
       company:    (formData.get('company')     as string).trim() || undefined,
-      message:    (formData.get('message')     as string).trim(),
+      website:    ((formData.get('website') as string) || '').trim() || undefined,
+      message:    ((formData.get('message') as string) || '').trim(),
     };
 
     const parsed = contactSchema.safeParse(raw);
@@ -112,9 +117,29 @@ const Contact = () => {
       return;
     }
 
+    if (isAudit && !parsed.data.website) {
+      setIsLoading(false);
+      toast({
+        title: 'Website URL required',
+        description: 'Please enter the website URL you want us to audit.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    if (!isAudit && (!parsed.data.message || parsed.data.message.length < 10)) {
+      setIsLoading(false);
+      toast({
+        title: 'Please check your details',
+        description: 'Message must be at least 10 characters',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     const saved = await submitInquiry({
-      source: 'contact-form',
+      source: isAudit ? 'audit-request' : 'contact-form',
       ...parsed.data,
+      message: parsed.data.message || (isAudit ? `Free audit requested for ${parsed.data.website}` : ''),
       company: parsed.data.company ?? undefined,
     });
 
@@ -131,8 +156,10 @@ const Contact = () => {
 
     setIsSubmitted(true);
     toast({
-      title: 'Message sent!',
-      description: 'We will get back to you within 24 hours.',
+      title: isAudit ? 'Audit request received!' : 'Message sent!',
+      description: isAudit
+        ? 'Check your inbox for confirmation — your recorded audit arrives within 2 business days.'
+        : 'Automated confirmation sent — a team member will reply within 2 business hours.',
     });
   };
 
@@ -199,14 +226,27 @@ const Contact = () => {
             {/* Contact Form */}
             <AnimatedSection>
               <div className="soft-card p-8">
-                <h2 className="text-2xl font-serif font-bold mb-6">Send Us a Message</h2>
+                <h2 className="text-2xl font-serif font-bold mb-2">
+                  {isAudit ? 'Request Your Free Website & Follow-Up Audit' : 'Send Us a Message'}
+                </h2>
+                {isAudit ? (
+                  <p className="text-sm text-muted-foreground mb-6">
+                    Enter your website URL and we&apos;ll send a 3–5 minute recorded review of your mobile inquiry path, messaging, and follow-up routing within 2 business days.
+                  </p>
+                ) : (
+                  <div className="mb-4" />
+                )}
 
                 {isSubmitted ? (
                   <div className="text-center py-10">
                     <CheckCircle className="w-16 h-16 text-primary mx-auto mb-6" />
-                    <h3 className="text-xl font-serif font-bold mb-2">Message Sent!</h3>
+                    <h3 className="text-xl font-serif font-bold mb-2">
+                      {isAudit ? 'Audit Request Received!' : 'Message Sent!'}
+                    </h3>
                     <p className="text-muted-foreground mb-4">
-                      We will get back to you within 24 hours.
+                      {isAudit
+                        ? 'Your confirmation email is on the way. We will send your recorded website & follow-up audit within 2 business days.'
+                        : 'You will receive an automated confirmation within 2 minutes, and a team member will follow up within 2 business hours.'}
                     </p>
                     <Button onClick={() => setIsSubmitted(false)} variant="outline" size="sm">
                       Send Another Message
@@ -279,6 +319,20 @@ const Contact = () => {
                     </div>
 
                     <div>
+                      <label htmlFor="website" className="block text-sm font-medium mb-2">
+                        Website URL {isAudit ? '*' : '(optional)'}
+                      </label>
+                      <Input
+                        id="website"
+                        type="url"
+                        name="website"
+                        required={isAudit}
+                        placeholder="https://yourcompany.com"
+                        className="bg-secondary/50"
+                      />
+                    </div>
+
+                    <div>
                       <label htmlFor="company" className="block text-sm font-medium mb-2">
                         Company
                       </label>
@@ -294,14 +348,14 @@ const Contact = () => {
 
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium mb-2">
-                        What can we help you with? *
+                        {isAudit ? 'Anything specific you want us to check? (optional)' : 'What can we help you with? *'}
                       </label>
                       <Textarea
                         id="message"
                         name="message"
-                        required
-                        rows={4}
-                        placeholder="Tell us about your project, goals, or questions..."
+                        required={!isAudit}
+                        rows={isAudit ? 3 : 4}
+                        placeholder={isAudit ? 'Optional: e.g. mobile quote form, sales vs. support routing, CRM follow-up...' : 'Tell us about your project, goals, or questions...'}
                         className="bg-secondary/50"
                       />
                     </div>
@@ -319,7 +373,7 @@ const Contact = () => {
                         </>
                       ) : (
                         <>
-                          Send Message
+                          {isAudit ? 'Request Free Audit' : 'Send Message'}
                           <Send className="ml-2 h-4 w-4" fill="currentColor" />
                         </>
                       )}

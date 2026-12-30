@@ -179,12 +179,22 @@ const Industries = () => {
                     ))}
                   </ul>
 
-                  <Button asChild variant="hero" size="lg">
-                    <Link to="/contact">
-                      Get a free strategy call
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Link>
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button asChild variant="hero" size="lg">
+                      <Link to="/contact">
+                        Get a free strategy call
+                        <ArrowRight className="ml-2 w-4 h-4" />
+                      </Link>
+                    </Button>
+                    {industry.id === 'b2b' && (
+                      <Button asChild variant="outline" size="lg">
+                        <Link to="/msp-web-design">
+                          For MSPs: Website &amp; Follow-Up
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </Link>
+                      </Button>
+                    )}
+                  </div>
                 </AnimatedSection>
 
                 {/* Right — stats */}
