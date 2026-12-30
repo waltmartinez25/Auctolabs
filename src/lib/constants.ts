@@ -6,6 +6,9 @@
  *  five components, so a calendar move meant five edits and a missed one. */
 export const CALENDLY_URL = 'https://calendly.com/waltmartinez25/new-meeting';
 
+/** Public CRM assessment base URL for Law Firm & MSP intake assessments. */
+export const CRM_ASSESS_BASE = import.meta.env.VITE_CRM_URL || 'https://crm.auctolabs.com';
+
 /**
  * CTA labels, grouped by where the button actually goes.
  *

@@ -7,7 +7,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { CALENDLY_URL } from '@/lib/constants';
+import { CALENDLY_URL, CRM_ASSESS_BASE } from '@/lib/constants';
 import { analytics } from '@/lib/analytics';
 import { submitInquiry } from '@/lib/inquiry';
 import { useToast } from '@/hooks/use-toast';
@@ -119,8 +119,12 @@ const MspWebDesign = () => {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button asChild variant="hero" size="lg">
-                  <a href="#msp-audit-form">
-                    Get My Free MSP Website Audit
+                  <a
+                    href={`${CRM_ASSESS_BASE}/assess/msp?utm_source=website&utm_medium=cta&utm_campaign=msp-web-design`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Start Free MSP Lead Flow Assessment
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </a>
                 </Button>

@@ -5,7 +5,7 @@ import { SEO } from '@/components/SEO';
 import { pageBreadcrumb } from '@/lib/breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { CALENDLY_URL, CTA_BOOK } from '@/lib/constants';
+import { CALENDLY_URL, CRM_ASSESS_BASE, CTA_BOOK } from '@/lib/constants';
 
 const industries = [
   {
@@ -186,6 +186,18 @@ const Industries = () => {
                         <ArrowRight className="ml-2 w-4 h-4" />
                       </Link>
                     </Button>
+                    {(industry.id === 'law-firms' || industry.id === 'b2b') && (
+                      <Button asChild variant="outline" size="lg">
+                        <a
+                          href={`${CRM_ASSESS_BASE}/assess/${industry.id === 'law-firms' ? 'law' : 'msp'}?utm_source=website&utm_medium=cta&utm_campaign=industries`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {industry.id === 'law-firms' ? 'Law Firm Intake Assessment' : 'MSP Lead Flow Assessment'}
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </a>
+                      </Button>
+                    )}
                     {industry.id === 'b2b' && (
                       <Button asChild variant="outline" size="lg">
                         <Link to="/msp-web-design">
