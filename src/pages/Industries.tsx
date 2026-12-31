@@ -15,9 +15,9 @@ const industries = [
     tagline: 'Speed-to-lead wins cases.',
     pain: 'Every minute you wait to reach a potential client, your competitor is already on the phone. Most law firm inquiries come in after hours, and the first to respond gets the case.',
     stats: [
-      { value: '25%', label: 'increase in qualified leads' },
-      { value: '2 min', label: 'average lead response time' },
-      { value: '35%', label: 'more booked consultations' },
+      { value: '24/7', label: 'after-hours inquiry capture & confirmation' },
+      { value: '< 2 min', label: 'target initial acknowledgement speed' },
+      { value: '100%', label: 'inquiries logged with clear owner assignment' },
     ],
     features: [
       'AI-powered case intake and qualification',
@@ -34,9 +34,9 @@ const industries = [
     tagline: 'First to respond gets the listing.',
     pain: '80% of buyers and sellers go with the first agent who responds. Most inquiries come outside business hours, and without automation, you\'re handing leads to your competition.',
     stats: [
-      { value: '2×', label: 'more website inquiries' },
-      { value: '2 min', label: 'average first response time' },
-      { value: '30%', label: 'more listing or showing requests' },
+      { value: '24/7', label: 'after-hours inquiry capture & routing' },
+      { value: '< 2 min', label: 'target first-response acknowledgement' },
+      { value: 'Zero', label: 'manual copy-paste between web forms & CRM' },
     ],
     features: [
       'After-hours AI lead qualification',
@@ -53,9 +53,9 @@ const industries = [
     tagline: 'Answer at 10pm without being awake.',
     pain: 'Patients research and book online, often at night or on weekends. If your intake process isn\'t automated, they\'ll book with a practice that is before you even see the request.',
     stats: [
-      { value: '20%', label: 'increase in new patient inquiries' },
-      { value: '15%', label: 'reduction in no-shows' },
-      { value: '40%', label: 'of web leads booking an appointment' },
+      { value: '24/7', label: 'online booking & digital intake capture' },
+      { value: 'Auto', label: 'appointment confirmations & reminders' },
+      { value: '1-click', label: 'staff handoff for special requests' },
     ],
     features: [
       'Online booking integration',
@@ -72,9 +72,9 @@ const industries = [
     tagline: 'Stop losing deals in the follow-up gaps.',
     pain: 'B2B sales cycles are long and complex. Without automation, leads go cold before your team can reach them, and manual tasks eat up the hours your team should spend closing deals.',
     stats: [
-      { value: '25%', label: 'more demo or discovery calls' },
-      { value: '30%', label: 'reduction in manual follow-up tasks' },
-      { value: '<1 day', label: 'average pipeline follow-up time' },
+      { value: 'Separate', label: 'support portal vs. new sales inquiry routing' },
+      { value: 'CRM Sync', label: 'shared handoff between sales & delivery' },
+      { value: 'Stop-safe', label: 'follow-ups pause automatically on reply/booking' },
     ],
     features: [
       'Multi-touch outreach sequences',
@@ -213,7 +213,7 @@ const Industries = () => {
                 <AnimatedSection variant="fadeUp" delay={150}>
                   <div className="soft-card rounded-3xl p-8 border border-border/40">
                     <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8">
-                      Results we've driven in this industry
+                      Operational standards we design for
                     </p>
                     <div className="space-y-8">
                       {industry.stats.map((stat) => (
